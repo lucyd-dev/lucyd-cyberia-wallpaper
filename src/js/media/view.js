@@ -12,8 +12,6 @@
 
 	const { background: crossfadeBackground, cover: crossfadeCover } = app.mediaCrossfade;
 
-	// Everything that writes to the player card. The state machine lives in
-	// index.js; this module only renders what it is told.
 	
 	
 	let lastShownSecond = -1;

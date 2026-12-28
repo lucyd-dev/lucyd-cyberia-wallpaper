@@ -21,10 +21,18 @@
 			.fetchLogo {
 				flex: 0 0 42%;
 				width: 42%;
-				font-size: 0.7rem;
+				min-width: 0;
 				max-width: 500px;
-				line-height: 0.95;
-				-webkit-text-stroke: 1px currentColor;
+				filter: drop-shadow(0 0 8px var(--primary));
+
+				.fetchLogoArt {
+					display: block;
+					width: calc(530rem / 22);
+					aspect-ratio: 530 / 322;
+					background-color: currentColor;
+					-webkit-mask: url('../../assets/ascii-art.svg') center / 100% 100% no-repeat;
+					mask: url('../../assets/ascii-art.svg') center / 100% 100% no-repeat;
+				}
 			}
 			.fetchInfo {
 				display: flex;

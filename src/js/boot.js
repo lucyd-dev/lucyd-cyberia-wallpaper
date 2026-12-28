@@ -7,9 +7,6 @@
  * (at your option) any later version.
  */
 
-// Boot order matters twice: properties have to be applied before anything
-// reads the colours, and the engine init order is the draw order inside the
-// shared frame loop.
 
 (function (app) {
 	'use strict';

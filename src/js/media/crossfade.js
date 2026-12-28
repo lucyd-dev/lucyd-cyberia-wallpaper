@@ -12,8 +12,6 @@
 
 	const { MEDIA_FADE_DURATION } = app.constants;
 
-	// Crossfades the blurred background and the cover. Each layer has a token so a
-	// late image load from an old track can never overwrite the current one.
 	
 	
 	let backgroundTimer = null;

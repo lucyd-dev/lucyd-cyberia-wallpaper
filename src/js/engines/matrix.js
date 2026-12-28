@@ -14,8 +14,6 @@
 	const { numToRGBA } = app.color;
 	const { registerLoop } = app.loop;
 
-	// Matrix rain. Every column carries its own trail; the newest glyph uses the
-	// secondary colour, the rest fade out in the primary colour.
 	
 	
 	const characters =

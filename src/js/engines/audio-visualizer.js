@@ -14,8 +14,6 @@
 	const { numToRGBA } = app.color;
 	const { registerDataRenderer, updateData } = app.loop;
 
-	// Audio bars along the slope. Draws a slow bezier curve from the low and high
-	// half of the spectrum and fills it with the two theme colours.
 	
 	
 	function initAudioVisualizer() {
@@ -34,9 +32,11 @@
 	
 		registerDataRenderer('audio', drawAudioBar);
 	
-		window.wallpaperRegisterAudioListener((audioArray) => {
-			updateData('audio', { audioArray });
-		});
+		if (typeof window.wallpaperRegisterAudioListener === 'function') {
+			window.wallpaperRegisterAudioListener((audioArray) => {
+				updateData('audio', { audioArray });
+			});
+		}
 	
 		function drawAudioBar({ data: { audioArray } }) {
 			ctx.fillStyle = 'rgb(0,0,0)';

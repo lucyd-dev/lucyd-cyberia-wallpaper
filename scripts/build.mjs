@@ -7,12 +7,6 @@
  * (at your option) any later version.
  */
 
-// The repository root is the wallpaper itself: Wallpaper Engine loads it
-// directly from file://, so src/js/main.js loads the classic scripts and
-// src/styles/main.css imports the stylesheets.
-//
-// `npm run build` concatenates and minifies those into dist/, which is the
-// folder to copy to the Workshop upload directory.
 
 import { transform } from 'esbuild';
 import {
@@ -115,9 +109,6 @@ async function assertAllScriptsListed() {
 	}
 }
 
-// esbuild leaves template literal contents untouched, so the GLSL sources stay
-// multi-line. Collapse them separately: strip comments, put preprocessor
-// directives on their own line and join the rest with single spaces.
 function compressShader(source) {
 	const lines = source.replace(/\/\*[\s\S]*?\*\//g, ' ').split('\n');
 	const parts = [];
@@ -169,8 +160,6 @@ async function buildOnce() {
 	let css = (
 		await Promise.all(styles.map((file) => readFile(file, 'utf8')))
 	).join('\n');
-	// The stylesheets live one level deeper in src/, the built one two levels
-	// higher up in the project root.
 	css = css
 		.replaceAll('../../assets/', '../assets/')
 		.replaceAll('../../fonts/', '../fonts/');
@@ -220,7 +209,6 @@ async function buildOnce() {
 			await stat(source);
 			await cp(source, path.join(dist, file));
 		} catch (error) {
-			// Optional file, skip it.
 		}
 	}
 

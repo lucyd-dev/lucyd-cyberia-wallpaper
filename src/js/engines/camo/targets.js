@@ -10,8 +10,6 @@
 (function (app) {
 	'use strict';
 
-	// Bookkeeping for every element that should receive the camouflage mask: the
-	// clock glyph and the title canvas, both scaled to their content.
 	
 	function createTargetRegistry() {
 		const targets = [];

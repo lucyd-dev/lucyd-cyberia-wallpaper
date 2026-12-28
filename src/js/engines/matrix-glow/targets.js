@@ -10,7 +10,6 @@
 (function (app) {
 	'use strict';
 
-	// Offscreen render targets for the bloom ping-pong.
 	
 	function createTarget(gl, width, height) {
 		const texture = gl.createTexture();

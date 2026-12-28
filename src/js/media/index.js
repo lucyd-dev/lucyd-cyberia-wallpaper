@@ -15,12 +15,17 @@
 	const { registerLoop } = app.loop;
 	const view = app.mediaView;
 
-	// Media state machine. Wallpaper Engine fires a burst of events while a track
-	// changes, so stop signals are debounced and ignored while a new title or
-	// cover is already on its way.
 	
 	
-	const wmi = window.wallpaperMediaIntegration;
+	const wmi = window.wallpaperMediaIntegration || {
+		PLAYBACK_PLAYING: 0,
+		PLAYBACK_PAUSED: 1,
+		PLAYBACK_STOPPED: 2,
+	};
+
+	function registerMediaListener(name, callback) {
+		if (typeof window[name] === 'function') window[name](callback);
+	}
 	
 	let state = wmi.PLAYBACK_PLAYING;
 	let iconState = wmi.PLAYBACK_PLAYING;
@@ -121,14 +126,14 @@
 	}
 	
 	function initMedia() {
-		window.wallpaperRegisterMediaStatusListener((event) => {
+		registerMediaListener('wallpaperRegisterMediaStatusListener', (event) => {
 			if (!event.enabled) return;
 			if (!view.isNoSignal()) return;
 	
 			scheduleReset();
 		});
 	
-		window.wallpaperRegisterMediaPropertiesListener((event) => {
+		registerMediaListener('wallpaperRegisterMediaPropertiesListener', (event) => {
 			if (event.contentType === '') {
 				scheduleReset();
 				return;
@@ -138,7 +143,7 @@
 			queueMediaUpdate(() => applyTrack(event.artist, event.title));
 		});
 	
-		window.wallpaperRegisterMediaThumbnailListener((event) => {
+		registerMediaListener('wallpaperRegisterMediaThumbnailListener', (event) => {
 			const thumbnail = event.thumbnail;
 			if (thumbnail === '' || thumbnail === 'data:image/png;base64,') return;
 	
@@ -146,7 +151,7 @@
 			queueMediaUpdate(() => view.showThumbnail(thumbnail));
 		});
 	
-		window.wallpaperRegisterMediaPlaybackListener((event) => {
+		registerMediaListener('wallpaperRegisterMediaPlaybackListener', (event) => {
 			state = event.state;
 	
 			if (state === wmi.PLAYBACK_STOPPED) {
@@ -159,7 +164,7 @@
 			setIcon();
 		});
 	
-		window.wallpaperRegisterMediaTimelineListener((event) => {
+		registerMediaListener('wallpaperRegisterMediaTimelineListener', (event) => {
 			if (event.position > event.duration) {
 				position = 0;
 				duration = 0;

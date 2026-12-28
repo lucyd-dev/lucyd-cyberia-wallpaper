@@ -10,7 +10,6 @@
 (function (app) {
 	'use strict';
 
-	// Fullscreen triangle used by the meteor, nebula and blit passes.
 	
 	const quadVertexSource = `#version 300 es
 

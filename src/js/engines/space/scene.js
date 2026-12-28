@@ -22,10 +22,6 @@
 		blitFragmentSource,
 	} = app.spaceShaders;
 
-	// Nebula, stars and shooting stars behind the wallpaper. Ported from the
-	// lucydcoded.de space scene: the nebula renders into a CSS-sized target and is
-	// blitted up, stars are generated from their vertex id, and the meteors work
-	// out their own schedule from the time uniform.
 	
 	
 	function initSpace() {

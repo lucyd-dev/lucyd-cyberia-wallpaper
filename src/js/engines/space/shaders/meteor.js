@@ -10,8 +10,6 @@
 (function (app) {
 	'use strict';
 
-	// Shooting stars. Each cycle decides its own start time, direction and length
-	// from the time uniform, so nothing needs to be animated on the CPU.
 	
 	const meteorFragmentSource = `#version 300 es
 precision highp float;

@@ -12,9 +12,32 @@
 
 	const { setFps } = app.loop;
 
-	// Wallpaper Engine property defaults and the property listener. The listener
-	// only mutates `props`; the renderer is applied by the callback handed to
-	// `initProperties`, which keeps this module free of DOM side effects.
+	function readResolution() {
+		const dpr = window.devicePixelRatio || 1;
+		return `${Math.round(window.innerWidth * dpr)}x${Math.round(window.innerHeight * dpr)}`;
+	}
+
+	function readTaskbarHeight() {
+		const screen = window.screen;
+		const height = screen ? screen.height : NaN;
+		const availHeight = screen ? screen.availHeight : NaN;
+		if (!Number.isFinite(height) || !Number.isFinite(availHeight)) return 0;
+		const diff = height - availHeight;
+		if (!Number.isFinite(diff) || diff <= 0) return 0;
+		const dpr =
+			Number.isFinite(window.devicePixelRatio) && window.devicePixelRatio > 0
+				? window.devicePixelRatio
+				: 1;
+		return Math.round(diff * dpr);
+	}
+
+	function syncTaskbarHeight() {
+		document.documentElement.style.setProperty(
+			'--taskbar-height',
+			`${readTaskbarHeight()}px`,
+		);
+	}
+
 	
 	
 	const props = {
@@ -37,7 +60,7 @@
 			version: '25H2 [64-bit]',
 			shell: 'Powershell',
 			terminal: 'Windows Terminal',
-			resolution: `${window.outerWidth}x${window.outerHeight}`,
+			resolution: readResolution(),
 			cpu: 'AMD Ryzen 9 9950X3D @ 5.70GHz',
 			gpu: 'AMD Radeon RX 7900 XTX',
 			customtext:
@@ -53,13 +76,19 @@
 			localStorage.removeItem('PROPS');
 		}
 	}
+
+	props.terminal.resolution = readResolution();
 	
 	function initProperties(onChange) {
-		window.addEventListener('resize', () => {
-			props.terminal.resolution = `${window.outerWidth}x${window.outerHeight}`;
+		const syncResolution = () => {
+			props.terminal.resolution = readResolution();
 			const resolution = document.getElementById('resolution');
 			if (resolution) resolution.innerText = props.terminal.resolution;
-		});
+			syncTaskbarHeight();
+		};
+
+		window.addEventListener('resize', syncResolution);
+		syncResolution();
 	
 		window.wallpaperPropertyListener = {
 			applyGeneralProperties: (properties) => {
@@ -137,8 +166,9 @@
 					props.terminal.customtext = properties.customtext.value;
 				}
 	
-				props.terminal.resolution = `${window.outerWidth}x${window.outerHeight}`;
-	
+				props.terminal.resolution = readResolution();
+				syncTaskbarHeight();
+
 				onChange();
 			},
 		};

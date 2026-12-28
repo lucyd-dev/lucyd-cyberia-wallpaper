@@ -10,7 +10,6 @@
 (function (app) {
 	'use strict';
 
-	// Sun / moon glyph in the clock widget, driven by a rough solar calculation.
 	
 	const DEFAULT_LATITUDE = 50;
 	

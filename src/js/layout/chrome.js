@@ -12,8 +12,6 @@
 
 	const { SLOPE_ANGLE } = app.constants;
 
-	// Layout glue for the panel chrome: cuts the image along the slope, keeps the
-	// side caption centred on the terminal and redraws the chamfered card borders.
 	
 	
 	function initChrome() {
@@ -47,7 +45,8 @@
 	
 			const box = overlay.getBoundingClientRect();
 			const card = terminal.getBoundingClientRect();
-			caption.style.top = `${Math.round(card.top - box.top + card.height / 2)}px`;
+			const scale = overlay.offsetWidth ? box.width / overlay.offsetWidth : 1;
+			caption.style.top = `${Math.round((card.top - box.top + card.height / 2) / scale)}px`;
 			caption.style.transform = 'translateY(-50%)';
 		}
 	

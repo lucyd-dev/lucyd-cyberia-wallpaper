@@ -7,7 +7,7 @@
  * (at your option) any later version.
  */
 
-@media screen and (max-height: 1300px) {
+@media screen and (max-height: 1300px) and (max-resolution: 1.99dppx) {
 	html {
 		font-size: 16px;
 	}
@@ -19,7 +19,31 @@
 		height: 250px;
 	}
 }
-@media screen and (max-height: 1000px) {
+@media screen and (max-height: 1000px) and (max-resolution: 1.99dppx) {
+	html {
+		font-size: 14px;
+	}
+	.widgets {
+		top: 120px;
+		height: calc(100% - 120px);
+	}
+	#musicWidget {
+		height: 200px;
+	}
+}
+@media screen and (resolution: 2dppx) and (max-height: 650px) {
+	html {
+		font-size: 16px;
+	}
+	.widgets {
+		top: 150px;
+		height: calc(100% - 150px);
+	}
+	#musicWidget {
+		height: 250px;
+	}
+}
+@media screen and (resolution: 2dppx) and (max-height: 500px) {
 	html {
 		font-size: 14px;
 	}

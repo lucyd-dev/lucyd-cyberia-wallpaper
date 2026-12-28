@@ -10,8 +10,6 @@
 (function (app) {
 	'use strict';
 
-	// Bloom passes for the matrix canvas: bright pass, separable blur, additive
-	// composite.
 	
 	const vertexSource = `
 	attribute vec2 position;

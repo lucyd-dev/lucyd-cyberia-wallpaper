@@ -10,7 +10,6 @@
 (function (app) {
 	'use strict';
 
-	// Wallpaper Engine hands colours over as three space separated floats.
 	function numToRGB(num) {
 		return num.split(' ').map((c) => Math.ceil(c * 255));
 	}

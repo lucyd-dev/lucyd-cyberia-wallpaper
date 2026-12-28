@@ -10,8 +10,6 @@
 (function (app) {
 	'use strict';
 
-	// Values shared between the canvas engines and the layout code. The slope
-	// angle is duplicated in the CSS as `rotate(15deg)`; change both together.
 	const SLOPE_ANGLE = (15 * Math.PI) / 180;
 	
 	const MEDIA_RESET_DELAY = 1200;

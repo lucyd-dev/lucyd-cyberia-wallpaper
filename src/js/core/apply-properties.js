@@ -13,7 +13,6 @@
 	const { values: props } = app.props;
 	const { numToRGBA } = app.color;
 
-	// Writes the current property set into the DOM and keeps it in localStorage.
 	
 	
 	function applyProperties() {

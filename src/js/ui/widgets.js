@@ -12,7 +12,6 @@
 
 	const { registerLoop } = app.loop;
 
-	// Clock, date and the fake load bars in the terminal.
 	
 	
 	function initWidgets() {

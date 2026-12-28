@@ -10,7 +10,6 @@
 (function (app) {
 	'use strict';
 
-	// Stars are generated from their vertex id; no buffers, no uploads.
 	
 	const starVertexSource = `#version 300 es
 

@@ -10,8 +10,6 @@
 (function (app) {
 	'use strict';
 
-	// Dithered nebula. Rendered at a reduced resolution and blitted up, which is
-	// what gives the wallpaper its grainy, posterised look.
 	
 	const nebulaFragmentSource = `#version 300 es
 precision highp float;

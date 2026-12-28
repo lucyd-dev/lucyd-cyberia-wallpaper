@@ -10,8 +10,6 @@
 (function (app) {
 	'use strict';
 
-	// One requestAnimationFrame loop for every renderer. Continuous renderers run
-	// on the configured frame rate, data renderers only when new audio arrived.
 	
 	const continuousRenderers = new Map();
 	const dataRenderers = new Map();

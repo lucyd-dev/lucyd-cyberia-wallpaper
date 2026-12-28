@@ -9,12 +9,12 @@
 
 .overlay {
 	position: relative;
-	width: 100vw;
-	height: 100vh;
+	width: 100%;
+	height: 100%;
 	overflow: hidden;
 
 	&.spacingTaskbar {
-		height: calc(100vh - 60px);
+		height: calc(100% - var(--taskbar-height, 0px));
 	}
 }
 

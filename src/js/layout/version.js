@@ -10,8 +10,6 @@
 (function (app) {
 	'use strict';
 
-	// Reads the project version for the terminal prompt. Wallpaper Engine may not
-	// expose local files over fetch, so the fallback is the last known version.
 	
 	const FALLBACK_VERSION = 3;
 	
@@ -32,7 +30,6 @@
 					if (Number.isFinite(parsed)) version = parsed;
 				}
 			} catch (error) {
-				// Keep the fallback when the file is not reachable.
 			}
 	
 			label.textContent = `v${version.toFixed(1)}`;

@@ -12,8 +12,6 @@
 
 	const { values: props } = app.props;
 
-	// Per-frame pass order: nebula into the reduced target, blit it up, add the
-	// stars, then add the meteors.
 	
 	
 	function readColor(value) {

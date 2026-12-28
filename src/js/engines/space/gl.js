@@ -10,7 +10,6 @@
 (function (app) {
 	'use strict';
 
-	// Small WebGL 2 helpers shared by the space passes.
 	
 	function compileShader(gl, type, source) {
 		const shader = gl.createShader(type);

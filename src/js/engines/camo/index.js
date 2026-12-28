@@ -16,8 +16,6 @@
 	const { vsSource, fsSource } = app.camoShader;
 	const { create: createTargetRegistry } = app.camoTargets;
 
-	// Renders the camouflage shader once and masks every registered element with
-	// it. The canvas is never added to the document; it is only a texture source.
 	
 	
 	function initCamoMask() {

@@ -10,7 +10,6 @@
 (function (app) {
 	'use strict';
 
-	// Camouflage pattern shader used as a mask for the clock glyph and the title.
 	
 	const vsSource = `attribute vec2 position; void main() { gl_Position = vec4(position, 0.0, 1.0); }`;
 	
@@ -19,12 +18,10 @@
   uniform vec2 u_resolution;
   uniform float u_time;
   
-  // Settings from your config
   uniform vec3 u_color1; 
   uniform vec3 u_color2;
   uniform float u_scale;
 
-  // 3D Simplex Noise Function
   vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
   vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
   vec4 permute(vec4 x) { return mod289(((x*34.0)+1.0)*x); }
@@ -72,11 +69,9 @@
   void main() {
     vec2 uv = gl_FragCoord.xy / u_resolution.y;
     
-    // Apply dynamic scale and time
     float n = snoise(vec3(uv * u_scale, u_time));
     float camo = step(0.0, n); 
     
-    // Apply dynamic colors
     gl_FragColor = vec4(mix(u_color1, u_color2, camo), 1.0);
   }
 `;

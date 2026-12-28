@@ -10,7 +10,6 @@
 (function (app) {
 	'use strict';
 
-	// Scales the reduced-resolution nebula target back to the screen.
 	
 	const blitFragmentSource = `#version 300 es
 precision highp float;

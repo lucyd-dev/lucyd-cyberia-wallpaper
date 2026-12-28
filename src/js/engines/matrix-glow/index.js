@@ -14,8 +14,6 @@
 	const { create: createBloomPrograms } = app.matrixGlowPrograms;
 	const { resize: resizeTargets } = app.matrixGlowTargets;
 
-	// Bloom post-process for the matrix canvas: bright pass, separable blur,
-	// additive output on a layer below the sharp glyphs.
 	
 	
 	const GLOW = {

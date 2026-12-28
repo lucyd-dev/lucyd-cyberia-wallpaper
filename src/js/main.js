@@ -7,10 +7,6 @@
  * (at your option) any later version.
  */
 
-// Single entry point for the wallpaper. Wallpaper Engine loads local files
-// without module support, so the scripts are classic and have to keep their
-// order. Writing them while the document is parsing keeps the timing identical
-// to static script tags, without listing every file in index.html.
 
 (function () {
 	'use strict';
